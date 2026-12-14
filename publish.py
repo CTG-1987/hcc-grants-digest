@@ -62,7 +62,7 @@ def page(fragment, d, *, is_index, latest_date, archive):
         "<main>",
     ]
     if not is_index:
-        parts.append(f'<p class="back"><a href="{SITE}">&larr; Latest digest ({pretty(latest_date)})</a></p>')
+        parts.append(f'<p class="back"><a href="{SITE}" target="_blank" rel="noopener">&larr; Latest digest ({pretty(latest_date)})</a></p>')
     parts += [
         '<header class="site">',
         f"<h1>{html.escape(TITLE)}</h1>",
@@ -78,7 +78,7 @@ def page(fragment, d, *, is_index, latest_date, archive):
         if archive:
             parts.append("<ul>")
             for ad, name in archive:
-                parts.append(f'<li><a href="{SITE}digests/{name}">{pretty(ad)}</a></li>')
+                parts.append(f'<li><a href="{SITE}digests/{name}" target="_blank" rel="noopener">{pretty(ad)}</a></li>')
             parts.append("</ul>")
         else:
             parts.append("<p>No earlier digests yet.</p>")
